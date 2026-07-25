@@ -333,3 +333,14 @@ showToast("🎮 به سایت Amir Gamer خوش آمدید!");
 },1500);
 
 console.log("✅ Script Part 3 Loaded");
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".card").forEach(card=>{
+observer.observe(card);
+});
